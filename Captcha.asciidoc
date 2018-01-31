@@ -1,0 +1,72 @@
+
+PHP 
+
+PHP oder Hypertext Preprocessor genannt ist eine Programmiersprache, die wird beim Programmierung einer Webseite verwendet. PHP ist eine serverseitige Sprache und es funktioniert nur wenn wir eine Verbindung mit dem Server haben. Meistens verwenden Wir XAMPP Control Panel, um mit localhost zu verbinden, der ein lokale Server ist. Es ist einfach zu verwenden und bietet sehr viele Funktionen für professionelle Programmierung.
+ 
+HTML
+
+HTML oder Hypertext Markup Language (auf Deutsch Hypertext-Auszeichnungssprache) ist eine Sprache, die beim Erstellen einer Webseite verwendet wird. HTML ist eine clientseitige Sprache ,die funktioniert auch ohne die Verbindung mit einem Server. Mit HTML können wir nur eine Webseite erstellen, nur was man sehen kann und kein Programmierung. Programmierung der Webseite wird durch JavaScript und PHP erreicht.
+
+CSS
+
+CSS oder cascading style sheets ist eine Stil Sprache, die der Design der Webseite definiert. Mithilfe von CSS kann man zum festlegen von Schriftarten, Farben, Rändern, Linien, Höhen, Breiten, Hintergrundbildern, für fortgeschrittener Positionierung und viele andere Sachen machen.
+
+ 
+
+CAPTCHA
+Ein Captcha  wird verwendet, um festzustellen, ob ein Mensch oder eine Maschine einbezogen ist. In der Regel dient dies zur Prüfung, von wem Eingaben in Internetformulare erfolgt sind, weil Roboter hier oft missbräuchlich eingesetzt werden. 
+Captchas dienen also der Sicherheit. Im Unterschied zum klassischen Turing-Test zielen Captchas darauf ab, dass Computer Maschine und Mensch klar unterscheiden können.
+Der Begriff Captcha wurde zum ersten Mal im Jahr 2000 von Luis von Ahn, Manuel Blum und Nicholas J. Hopper an der Carnegie Mellon University und von John Langford von IBM verwendet und ist ein Homophon des englischen Wortes capture (einfangen, erfassen). 
+
+Erklärung
+Captchas sind meist Challenge-Response-Tests, bei denen der Befragte eine Aufgabe lösen muss und das Ergebnis  zurückschickt. 
+In Captchas sind die gestellten Aufgaben idealerweise so, dass sie für Menschen einfach zu lösen sind, für Computer hingegen sehr schwierig. Z.B dafür ist ein Text, der durch Bildfilter verzerrt wurde. Computer benötigen Mustererkennungs-Algorithmen, um derartige Bilder zu verarbeiten, die aufwendig zu programmieren sind und hohe Anforderung an die Hardware stellen. Wir konnen  auch Audio-Captchas oder Video-Captchas eingesetzt. 
+Captchas haben entsprechend ihrer Bezeichnung folgende Eigenschaften:
+•	Frage und Antwort werden bei jedem Zugangsversuch vollautomatisch per Zufallsgenerator und unter Einhaltung bestimmter Regeln generiert. Es wird also kein von Menschen vorgetragener Katalog mit Fragen und Antworten verwendet, da dessen begrenzter Wertebereich deutlich schneller zu Wiederholungen führen und damit einen Angriff erleichtern würde.
+•	Captchas folgen damit Kerckhoffs’ Prinzip und vermeiden Security through obscurity.
+
+Nachteile
+
+Es ist schwer eine CAPTCHA von sehbehinderten Menschen zu losen.
+Losung (Akustische Captchas)
+ Taubblinden Benutzer rein textbasierter Browser bleiben jedoch auch dadurch ausgeschlossen.
+Losung (Eine Frage wird gemacht z.b Wie nennt man etwas mit dem du Suppe isst ? Die Antwort lautet „Löffel“)
+Die technische Eskalation bewirkt, dass die Captchas auch für den Menschen immer schwieriger zu lösen werden und daher langfristig keine Lösung darstellen. 
+Captchas sind unter Benutzerfreundlichkeits-Gesichtspunkten auch deshalb problematisch, da sie Hürden darstellen, die teilweise zu einem erheblichen Mehraufwand für den Nutzer bei der Zielerreichung führen. 
+Aus diesen Problemquellen resultieren häufig Nutzungsabbrüche, Fehlermeldungen und Unzufriedenheit beim Nutzer.
+
+
+Konfiguration : Teil 1
+
+
+
+<?php // hier öffnen wir ein PHP Befehl
+session_start(); //Wir starten das Session
+include("captcha.php"); //Damit der Index seite Diese Captcha verwendet
+$_SESSION['captcha'] = captcha(); //Wir machen solche Session damit wir diese Session Variable auch ein anderes Mal zu verwenden
+echo '<img src="' . $_SESSION['captcha']['image_src'] . '" alt="CAPTCHA" />'; //Das Captcha Bild wird vorbereitet
+?> //ende von der PHP Befehl
+
+
+
+
+Konfiguration : Teil 2 (Captcha Konfiguration Captcha Grosse,Farbe,Kombination etc)
+<?php // hier öffnen wir ein PHP Befehl
+$_SESSION['captcha'] = simple_php_captcha( array( //Hier schreiben wir wie das CAPTCHA aussehen wird
+    'min_length' => 10, //Minimal Größe von Captcha
+    'max_length' => 5, //Maximal Größe von Captcha
+    'backgrounds' => array(image.png', ...), //Background von CAPTCHA 
+    'fonts' => array('font.ttf', ...), //Was furn Font wird das CAPTCHA haben
+    'characters' => 'ABCDEFGHJKLMNPRSTUVWXYZabcdefghjkmnprstuvwxyz23456789', //Was fur Karakters wird die CAPTCHA haben
+    'min_font_size' => 28, //Minimal Größe von Font
+    'max_font_size' => 28, //Maximal Größe von Font
+    'color' => '#666', //Farbe von Schrifft
+    'angle_min' => 0, //Der Minimal Winkel von CAPTCHA
+    'angle_max' => 10, //Der Maximal Winkel von CAPTCHA
+    'shadow' => true, //Schatten von CAPTCHA Bild
+    'shadow_color' => '#fff', // Das Farbe von  Schatten in CAPTCHA 
+    'shadow_offset_x' => -1, //Es macht ein Schatte rechts von CAPTCHA
+    'shadow_offset_y' => 1 //Es macht ein Schatte Links von CAPTCHA
+)); //Ende von Kode
+
+Hier sehen wir wie schaut es aus die CAPTCHA in ein Webseite . Das CAPTCHA ist von mir integriert.
